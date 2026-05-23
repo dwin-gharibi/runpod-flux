@@ -1,0 +1,95 @@
+{
+  "title": "Runpod Flux.1 (Schnell · Dev · Img2Img · Inpaint · ControlNet)",
+  "description": "Serverless GPU Flux.1 text-to-image. Schnell (4-step, Apache-2.0) and Dev (50-step, research license). Img2img, inpainting, Canny/Depth ControlNet variants.",
+  "type": "serverless",
+  "category": "image",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 60,
+    "presets": [
+      {
+        "name": "Flux Schnell (fast, default)",
+        "defaults": {
+          "FLUX_MODEL": "black-forest-labs/FLUX.1-schnell",
+          "HF_HOME": "/root/.cache/huggingface"
+        }
+      },
+      {
+        "name": "Flux Dev (best quality)",
+        "defaults": {
+          "FLUX_MODEL": "black-forest-labs/FLUX.1-dev",
+          "HF_HOME": "/root/.cache/huggingface"
+        }
+      },
+      {
+        "name": "Flux Canny ControlNet",
+        "defaults": {
+          "FLUX_MODEL": "black-forest-labs/FLUX.1-dev",
+          "HF_HOME": "/root/.cache/huggingface"
+        }
+      },
+      {
+        "name": "Flux Depth ControlNet",
+        "defaults": {
+          "FLUX_MODEL": "black-forest-labs/FLUX.1-dev",
+          "HF_HOME": "/root/.cache/huggingface"
+        }
+      },
+      {
+        "name": "Flux Img2Img",
+        "defaults": {
+          "FLUX_MODEL": "black-forest-labs/FLUX.1-schnell",
+          "HF_HOME": "/root/.cache/huggingface"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "FLUX_MODEL",
+        "input": {
+          "name": "Flux model id",
+          "type": "string",
+          "description": "HuggingFace model id for the default Flux base. Use FLUX.1-schnell (Apache-2.0) or FLUX.1-dev (research-only, requires HF_TOKEN).",
+          "default": "black-forest-labs/FLUX.1-schnell"
+        }
+      },
+      {
+        "key": "HF_HOME",
+        "input": {
+          "name": "HuggingFace cache dir",
+          "type": "string",
+          "description": "Directory where HuggingFace caches model weights.",
+          "default": "/root/.cache/huggingface"
+        }
+      },
+      {
+        "key": "HF_TOKEN",
+        "input": {
+          "name": "HuggingFace access token",
+          "type": "string",
+          "description": "Required for FLUX.1-dev and any other gated model. Create one at https://huggingface.co/settings/tokens after accepting the model license.",
+          "default": ""
+        }
+      },
+      {
+        "key": "FLUX_ALLOW_ANY",
+        "input": {
+          "name": "Allow any HF repo",
+          "type": "string",
+          "description": "Set to 'true' to permit any HuggingFace model id beyond the curated allowlist.",
+          "default": "false"
+        }
+      },
+      {
+        "key": "FLUX_ENABLE_OFFLOAD",
+        "input": {
+          "name": "Enable CPU offload",
+          "type": "string",
+          "description": "Set to 'true' to enable diffusers CPU offload (lower VRAM, slower).",
+          "default": "false"
+        }
+      }
+    ]
+  }
+}

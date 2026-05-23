@@ -1,0 +1,169 @@
+{
+  "tests": [
+    {
+      "name": "schnell_basic_prompt",
+      "input": {
+        "prompt": "a serene forest at sunrise, mist rising from a lake, photorealistic",
+        "model": "black-forest-labs/FLUX.1-schnell",
+        "width": 1024,
+        "height": 1024,
+        "seed": 42
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "dev_quality_prompt",
+      "input": {
+        "prompt": "a porcelain teacup floating in deep space, vibrant nebula reflections on glaze",
+        "model": "black-forest-labs/FLUX.1-dev",
+        "width": 1024,
+        "height": 1024,
+        "num_inference_steps": 50,
+        "guidance_scale": 3.5,
+        "max_sequence_length": 512,
+        "seed": 7
+      },
+      "timeout": 480000
+    },
+    {
+      "name": "schnell_batch_prompts",
+      "input": {
+        "prompts": [
+          "a friendly robot sipping coffee at a Parisian cafe",
+          "an octopus playing a grand piano in a flooded ballroom",
+          "a tiny astronaut riding a glowing jellyfish through neon clouds"
+        ],
+        "model": "black-forest-labs/FLUX.1-schnell",
+        "width": 1024,
+        "height": 1024,
+        "seed": 11
+      },
+      "timeout": 480000
+    },
+    {
+      "name": "schnell_custom_size_768x1024",
+      "input": {
+        "prompt": "a 19th century botanical illustration of a velvet orchid",
+        "model": "black-forest-labs/FLUX.1-schnell",
+        "width": 768,
+        "height": 1024,
+        "seed": 21
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "schnell_custom_steps_guidance",
+      "input": {
+        "prompt": "a watercolor of an old harbor at golden hour, soft brush strokes",
+        "model": "black-forest-labs/FLUX.1-schnell",
+        "num_inference_steps": 6,
+        "guidance_scale": 0.0,
+        "width": 1024,
+        "height": 1024,
+        "seed": 99
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "image_to_image",
+      "input": {
+        "task": "image_to_image",
+        "prompt": "transform this photo into a vivid oil painting",
+        "model": "black-forest-labs/FLUX.1-schnell",
+        "init_image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/600px-PNG_transparency_demonstration_1.png",
+        "strength": 0.65,
+        "seed": 17
+      },
+      "timeout": 360000
+    },
+    {
+      "name": "inpainting",
+      "input": {
+        "task": "inpainting",
+        "prompt": "replace the masked area with a vibrant tropical flower",
+        "model": "black-forest-labs/FLUX.1-schnell",
+        "init_image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/600px-PNG_transparency_demonstration_1.png",
+        "mask_image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/600px-PNG_transparency_demonstration_1.png",
+        "width": 1024,
+        "height": 1024,
+        "seed": 4
+      },
+      "timeout": 420000
+    },
+    {
+      "name": "canny_controlnet",
+      "input": {
+        "task": "controlnet",
+        "control_type": "canny",
+        "prompt": "a futuristic skyscraper, clean architectural rendering, dusk lighting",
+        "model": "black-forest-labs/FLUX.1-dev",
+        "control_image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/600px-PNG_transparency_demonstration_1.png",
+        "controlnet_conditioning_scale": 0.6,
+        "width": 1024,
+        "height": 1024,
+        "num_inference_steps": 28,
+        "guidance_scale": 3.5,
+        "seed": 5
+      },
+      "timeout": 480000
+    },
+    {
+      "name": "depth_controlnet",
+      "input": {
+        "task": "controlnet",
+        "control_type": "depth",
+        "prompt": "a moss-covered ruined temple, soft volumetric light through trees",
+        "model": "black-forest-labs/FLUX.1-dev",
+        "control_image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/600px-PNG_transparency_demonstration_1.png",
+        "controlnet_conditioning_scale": 0.7,
+        "width": 1024,
+        "height": 1024,
+        "num_inference_steps": 28,
+        "guidance_scale": 3.5,
+        "seed": 23
+      },
+      "timeout": 480000
+    },
+    {
+      "name": "schnell_with_lora",
+      "input": {
+        "prompt": "a pixel art knight battling a dragon, retro 16-bit aesthetic",
+        "model": "black-forest-labs/FLUX.1-schnell",
+        "lora_url": "alvdansen/frosting_lane_flux",
+        "lora_scale": 0.85,
+        "width": 1024,
+        "height": 1024,
+        "seed": 1234
+      },
+      "timeout": 420000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "FLUX_MODEL",
+        "value": "black-forest-labs/FLUX.1-schnell"
+      },
+      {
+        "key": "HF_HOME",
+        "value": "/root/.cache/huggingface"
+      },
+      {
+        "key": "HF_TOKEN",
+        "value": ""
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
