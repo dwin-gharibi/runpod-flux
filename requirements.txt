@@ -1,0 +1,13 @@
+runpod
+diffusers>=0.30.0
+transformers>=4.42.0
+torch
+torchvision
+accelerate
+peft
+safetensors
+Pillow
+numpy
+requests
+sentencepiece
+protobuf
